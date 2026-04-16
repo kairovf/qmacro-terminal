@@ -1,0 +1,145 @@
+{
+  "_comment": "QMACRO Terminal v8 - Configuration Template",
+  "_version": "8.0.0",
+
+  "// ========== TELEGRAM CONFIG ==========": "",
+  "telegram_api_id": "YOUR_API_ID",
+  "telegram_api_hash": "YOUR_API_HASH",
+  "telegram_session_path": "qmacro_telegram",
+  "telegram_channels": [
+    "@bloombergmarkets",
+    "@reutersnews",
+    "@FXStreetNews",
+    "@BCB",
+    "@infomoney",
+    "@poder360"
+  ],
+
+  "// ========== API KEYS ==========": "",
+  "deepseek_api_key": "",
+  "fmp_api_key": "",
+
+  "// ========== NITTER CONFIG ==========": "",
+  "nitter_instances": [
+    "https://xcancel.com",
+    "https://nitter.space",
+    "https://nitter.net"
+  ],
+  "nitter_profiles": [
+    "FinancialJuice",
+    "DeItaone",
+    "zerohedge",
+    "disclosetv"
+  ],
+  "nitter_interval": 120,
+
+  "// ========== RSS FEEDS ==========": "",
+  "rss_feeds": [
+    {"url": "https://www.federalreserve.gov/feeds/press_all.xml", "name": "FED_Press", "interval": 60},
+    {"url": "https://www.federalreserve.gov/feeds/speeches.xml", "name": "FED_Speeches", "interval": 60},
+    {"url": "https://www.ecb.europa.eu/press/rss/pr.xml", "name": "ECB_Press", "interval": 60},
+    {"url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/comunicadoscopom", "name": "BCB_COPOM", "interval": 60},
+    {"url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias?ano=2026", "name": "BCB_News", "interval": 120},
+    {"url": "https://www.forexlive.com/feed/news", "name": "ForexLive", "interval": 120},
+    {"url": "https://www.benzinga.com/news/feed", "name": "Benzinga", "interval": 120},
+    {"url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", "name": "DowJones", "interval": 120}
+  ],
+
+  "// ========== SCRAPERS ==========": "",
+  "scrapers": [
+    {
+      "name": "Valor",
+      "url": "https://valor.globo.com/",
+      "selectors": {
+        "items": "div.feed-post-body-title a.feed-post-link",
+        "title": "text",
+        "link": "href"
+      },
+      "interval": 300
+    }
+  ],
+
+  "// ========== OUTLOOK (Windows only) ==========": "",
+  "outlook_enabled": false,
+  "outlook_folder": "Newsletter",
+  "outlook_interval": 300,
+
+  "// ========== DATABASE ==========": "",
+  "db_path": "qmacro_news.db",
+  "db_retention_days": 90,
+  "db_enable_wal": true,
+  "db_busy_timeout_ms": 30000,
+
+  "// ========== QUEUES & PIPELINE ==========": "",
+  "ingest_queue_max": 10000,
+  "enrich_queue_max": 5000,
+  "persist_queue_max": 8000,
+  "ui_queue_max": 8000,
+  "backpressure_warn_threshold": 0.7,
+  "backpressure_critical_threshold": 0.9,
+  "backpressure_drop_threshold": 0.95,
+
+  "// ========== CIRCUIT BREAKER ==========": "",
+  "circuit_failure_threshold": 5,
+  "circuit_reset_seconds": 300,
+  "circuit_half_open_max": 3,
+
+  "// ========== WATCHDOG ==========": "",
+  "watchdog_interval_seconds": 10,
+  "watchdog_stale_threshold_seconds": 600,
+
+  "// ========== UI ==========": "",
+  "ui_only_last_hours": 24,
+  "ui_render_debounce_ms": 500,
+  "ui_max_lines_per_tab": 2000,
+
+  "// ========== SCORING ==========": "",
+  "score_halflife_minutes": 60,
+  "highlight_threshold": 70,
+  "highlight_keywords": [
+    "breaking", "urgente", "fomc", "fed", "ecb", "powell", "lagarde",
+    "cpi", "payroll", "juros", "inflation", "inflação", "copom", "selic",
+    "tariff", "tarifa", "gdp", "pib", "nfp"
+  ],
+
+  "// ========== POLICY MAKERS ==========": "",
+  "policy_maker_keywords": {
+    "Brasil": ["Tebet", "Haddad", "Galipolo", "Copom", "BC", "Banco Central"],
+    "EUA": ["Powell", "FED", "Bowman", "Cook", "Waller", "Kugler", "FOMC"],
+    "Europa": ["Lagarde", "BCE", "ECB", "Guindos"],
+    "Japão": ["BoJ", "Ueda", "Uchida"]
+  },
+
+  "// ========== TRANSLATION ==========": "",
+  "translation_cache_enabled": true,
+  "translation_memory_size": 5000,
+
+  "// ========== ANALYZER ==========": "",
+  "analyzer_max_per_minute": 20,
+  "analyzer_score_threshold": 70,
+
+  "// ========== FULLTEXT ==========": "",
+  "fulltext_memory_size": 1000,
+  "fulltext_ttl_hours": 72,
+  "fulltext_score_threshold": 75,
+
+  "// ========== CATEGORIES ==========": "",
+  "categories": {
+    "Geral": [],
+    "Macro": ["gdp", "pib", "cpi", "inflation", "employment", "pmi"],
+    "Juros": ["rate", "fed", "fomc", "copom", "selic", "treasury", "yield"],
+    "Câmbio": ["forex", "fx", "dólar", "dollar", "euro", "yen", "real"],
+    "Bolsa": ["stock", "nasdaq", "dow", "s&p", "ibovespa", "equity"],
+    "Commodities": ["oil", "gold", "petróleo", "ouro", "commodity"]
+  },
+
+  "// ========== FMP MARKET DATA ==========": "",
+  "fmp_tickers": ["SPY", "QQQ", "IWM", "DIA", "EWZ", "FXI", "VIX"],
+  "thermometer_risk_on_basket": ["SPY", "QQQ", "HYG", "EEM"],
+  "thermometer_risk_off_basket": ["TLT", "GLD", "VIX", "UUP"],
+
+  "// ========== LOGGING ==========": "",
+  "log_level": "INFO",
+  "log_file": "qmacro_engine.log",
+  "log_format": "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+}

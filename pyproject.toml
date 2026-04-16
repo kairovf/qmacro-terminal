@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmacro-terminal"
+version = "8.0.0"
+description = "Institutional-grade financial news terminal for intraday trading"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "QMACRO Team"}
+]
+keywords = [
+    "finance",
+    "trading",
+    "news",
+    "terminal",
+    "intraday",
+    "macro",
+    "rss",
+    "telegram"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: News/Diary",
+]
+
+dependencies = [
+    "feedparser>=6.0.0",
+    "requests>=2.28.0",
+    "beautifulsoup4>=4.11.0",
+    "lxml>=4.9.0",
+    "deep-translator>=1.11.0",
+    "telethon>=1.26.0",
+    "aiohttp>=3.8.0",
+    "reportlab>=4.0.0",
+    "Pillow>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+windows = [
+    "pywin32>=305",
+]
+all = [
+    "qmacro-terminal[dev,windows]",
+]
+
+[project.scripts]
+qmacro-engine = "qmacro_v8.qmacro_engine:main"
+qmacro-terminal = "qmacro_v8.qmacro_terminal:main"
+qmacro-healthcheck = "qmacro_v8.scripts.healthcheck:main"
+qmacro-vacuum = "qmacro_v8.scripts.vacuum:main"
+qmacro-telegram-login = "qmacro_v8.scripts.telegram_login:main"
+
+[project.urls]
+Homepage = "https://github.com/qmacro/terminal"
+Documentation = "https://github.com/qmacro/terminal#readme"
+Repository = "https://github.com/qmacro/terminal.git"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qmacro_v8*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.md"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | build
+    | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_gitignore = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
